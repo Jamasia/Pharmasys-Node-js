@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>PharmaSys | Sign Up</title>
+    
+    <link rel="stylesheet" href="StyleSheets\00-common.css">
+	<link rel="stylesheet" href="StyleSheets\02-sign-style.css">
+	
+	<link rel="icon" type="image/png" href="images\logo.png">
+</head>
+
+
+<body>
+
+	<!--HEADER BANNER-->
+    <header class="header">
+        <div class="logo">
+			<b><span id="first">P</span>HARMA <span id="first">S</span>YS</b>
+		</div>
+		
+        <nav class="nav-links">
+            <a href="index.html" id="selected" disable>Log In</a>
+            <a href="sign_up.html" id="head_btn">Sign Up</a>
+        </nav>
+    </header>
+
+
+    <!-- MAIN BODY -->
+    <div class="main-container">
+        <div class="logo-section">
+            <div class="logo-pill">
+                <img src="images\logo.png" width=100%>
+            </div>
+        </div>
+
+        <div class="signup-card">
+            <div class="signup-header">
+                <h1 class="signup-title">Create an Account</h1>
+            </div>
+            
+            <form class="signup-form" id="signupForm">
+                <div class="error-message" id="errorMessage"></div>
+                <div class="success-message" id="successMessage"></div>
+
+                <div class="input-group">
+                    <div class="input-icon"></div>
+                    <input type="text" class="form-input" id="fullName" placeholder="Full Name..." required>
+                    <div class="input-error" id="fullNameError"></div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-icon"></div>
+                    <input type="text" class="form-input" id="username" placeholder="Username..." required>
+                    <div class="input-error" id="usernameError"></div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-icon"></div>
+                    <input type="password" class="form-input" id="password" placeholder="Create Password..." required>
+                    <div class="password-strength" id="passwordStrength"></div>
+                    <div class="input-error" id="passwordError"></div>
+                </div>
+
+                <div class="input-group">
+                    <div class="input-icon"></div>
+                    <input type="password" class="form-input" id="confirmPassword" placeholder="Confirm Password..." required>
+                    <div class="input-error" id="confirmPasswordError"></div>
+                </div>
+
+                <button type="submit" class="signup-button" id="signupButton">
+                    <span class="loading"></span>
+                    <span class="button-text">Sign Up</span>
+                </button>
+
+                <div class="login-link">
+                    Already have an account? <a href="index.html" id="loginLinkBottom">Log In</a> instead
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="Scripts\02-sign_script.js"></script>
+</body>
+</html>

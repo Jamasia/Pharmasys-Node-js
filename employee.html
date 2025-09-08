@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PharmaSys | Employee Dashboard</title>
+
+    <link rel="stylesheet" href="StyleSheets\00-common.css">
+    <link rel="stylesheet" href="StyleSheets\04-employee.css">
+
+    <link rel="icon" type="image/png" href="images\logo.png">
+
+</head>
+
+<body>
+
+     <!--HEADER BANNER-->
+    <header class="header">
+        <div class="logo">
+            <b><span id="first">P</span>HARMA <span id="first">S</span>YS</b> | <span id="first">Employee
+                Dashboard</span>
+        </div>
+        <div class="header-actions">
+            <button class="header-btn" onclick="document.getElementById('top').scrollIntoView({ behavior: 'smooth' });">Return to Top</button>
+            <button class="header-btn" onclick="logout()">Log Out</button>
+        </div>
+    </header>
+
+    <div class="main-container" id="top">
+        <aside class="sidebar">
+            <div class="profile-section">
+                <div class="profile-avatar">👤</div>
+                <div class="profile-name" id="employeeName">John Doe</div>
+                <div class="profile-username" id="employeeUsername">@john.doe</div>
+            </div>
+
+            <nav class="nav-menu">
+                <button class="nav-item active" onclick="showSection('dashboard')">Dashboard</button>
+                <button class="nav-item" onclick="showSection('products')">Product Lookup</button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <!-- Dashboard Section -->
+            <div class="section active" id="dashboard">
+                <h2 style="color: #2c3e50; margin-bottom: 20px;">Pharmacy Inventory Summary</h2>
+
+                <div class="dashboard-summary">
+                    <div class="summary-card">
+                        <h3>Total Products</h3>
+                        <div class="summary-number" id="totalProducts">Loading...</div>
+                        <div class="summary-description">Active drug products</div>
+                    </div>
+
+                    <div class="summary-card warning">
+                        <h3>Low Stock</h3>
+                        <div class="summary-number" id="lowStockCount">Loading...</div>
+                        <div class="summary-description">Items below 20 units</div>
+                    </div>
+
+                    <div class="summary-card danger">
+                        <h3>Out of Stock</h3>
+                        <div class="summary-number" id="outOfStockCount">Loading...</div>
+                        <div class="summary-description">Items with 0 quantity</div>
+                    </div>
+
+                    <div class="summary-card success">
+                        <h3>Well Stocked</h3>
+                        <div class="summary-number" id="wellStockedCount">Loading...</div>
+                        <div class="summary-description">Items with 20+ units</div>
+                    </div>
+                </div>
+
+                <div
+                    style="background: white; padding: 20px; border-radius: 15px; box-shadow: 0 6px 25px rgba(0, 0, 0, 0.1);">
+                    <h3 style="color: #2c3e50; margin-bottom: 15px;">Recent Activity</h3>
+                    <div id="recentActivity">
+                        <p style="color: #6c757d;">Welcome! Use the Product Lookup section to search and manage
+                            inventory.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Section -->
+            <div class="section" id="products">
+                <div class="search-section">
+                    <select class="sort-dropdown" id="sortBy" onchange="sortProducts()">
+                        <option value="">Sort By: ID</option>
+                        <option value="name">Drug Name</option>
+                        <option value="manufacturer">Manufacturer</option>
+                        <option value="quantity">Quantity</option>
+                        <option value="expiration">Expiration Date</option>
+                    </select>
+                    <div class="search-container">
+                        <input type="text" class="search-input"
+                            placeholder="Search drugs by name, manufacturer, or batch..." id="searchInput"
+                            onkeyup="searchProducts(event)">
+                        <div class="search-controls">
+                            <button class="clear-btn" onclick="clearSearch()" title="Clear Search">✕</button>
+                            <button class="search-btn" onclick="performSearch()" title="Search">🔍</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table class="product-table">
+                        <thead class="table-header">
+                            <tr>
+                                <th>ID</th>
+                                <th>Manufacturer</th>
+                                <th>Drug Name</th>
+                                <th>Generic Name</th>
+                                <th>Form</th>
+                                <th>Size</th>
+                                <th>Unit</th>
+                                <th>Purchase</th>
+                                <th>Selling</th>
+                                <th>Expiration</th>
+                                <th>Updated</th>
+                                <th>Batch</th>
+                                <th>Qty</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="productTableBody">
+                            <!-- Products will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Drug Button - Only show in products section -->
+    <button class="add-btn" id="addBtn" onclick="openAddModal()" title="Add New Drug (Requires Admin Approval)"
+        style="display: none;">+</button>
+
+    <!-- Add Drug Modal -->
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <h2>➕ Request New Drug Addition</h2>
+            <p style="color: #6c757d; margin-bottom: 20px;">This request will be sent to the administrator for approval.
+            </p>
+
+            <form id="addDrugForm">
+                <div class="form-group">
+                    <label for="newManufacturer">Manufacturer:</label>
+                    <input type="text" id="newManufacturer" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newDrugName">Drug Name:</label>
+                    <input type="text" id="newDrugName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newGenericName">Generic Name:</label>
+                    <input type="text" id="newGenericName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newDosageForm">Dosage Form:</label>
+                    <select id="newDosageForm" required>
+                        <option value="">Select dosage form...</option>
+                        <option value="Tablet">Tablet</option>
+                        <option value="Capsule">Capsule</option>
+                        <option value="Syrup">Syrup</option>
+                        <option value="Injection">Injection</option>
+                        <option value="Cream">Cream</option>
+                        <option value="Drop">Drop</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="newExpiration">Expiration Date:</label>
+                    <input type="date" id="newExpiration" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newBatch">Batch Number:</label>
+                    <input type="text" id="newBatch" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="newQuantity">Initial Quantity:</label>
+                    <input type="number" id="newQuantity" min="1" required>
+                </div>
+            </form>
+
+            <div class="modal-buttons">
+                <button class="modal-btn close-btn" onclick="closeAddModal()">Cancel</button>
+                <button class="modal-btn submit-btn" onclick="submitNewDrug()">Send Request</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="Scripts/user-data.js"></script>
+    <script src="Scripts\04-employee.js"></script>
+</body>
+
+</html>
